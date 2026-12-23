@@ -26,7 +26,7 @@ class BankServiceTest {
     void openAccountWithInitialDepositRecordsBalanceAndTransaction() {
         Account acc = bank.openAccount("Test User", "test@example.com", AccountType.SAVINGS, new BigDecimal("1000.00"));
 
-        assertThat(acc.getAccountNumber()).startsWith("SB").hasSize(12);
+        assertThat(acc.getAccountNumber()).startsWith("SB").hasSize(12)
         assertThat(acc.getBalance()).isEqualByComparingTo("1000.00");
 
         List<Transaction> txs = bank.getTransactions(acc.getAccountNumber());
